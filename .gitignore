@@ -1,0 +1,41 @@
+# Node
+node_modules/
+
+# VSCode
+.vscode/mcp.json
+.vscode/*.code-workspace
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+debug.log
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Outros arquivos desnecessários
+.env
+*.env
+
+# Build
+/dist/
+/build/
+
+# Arquivos temporários
+*.tmp
+*.swp
+*.swo
+
+# Backup
+*~
+
+# Imagens geradas
+*.png
+*.svg
+*.jpg
+*.jpeg
+
+# Excluir assets apenas se não forem parte do projeto (remova se necessário)
+# /assets/
