@@ -1,6 +1,6 @@
 # Prompts Manager
 
-Este projeto foi desenvolvido durante o aulão **NLW Pocket Iniciantes** promovido pela Rocketseat.
+Este projeto foi desenvolvido durante o aulão **NLW Pocket Iniciantes** promovido pela Rocketseat. As aulas foram ministradas pelo @orodrigogo.
 
 ## Sobre o projeto
 
@@ -8,15 +8,15 @@ O Prompts Manager é uma aplicação web para organizar e gerenciar prompts de I
 
 ## Habilidades aprendidas
 
-Durante o desenvolvimento deste projeto, foram abordados os seguintes tópicos e habilidades:
+Durante o desenvolvimento deste projeto, estão sendo abordados os seguintes tópicos e habilidades:
 
-- Estruturação de páginas com **HTML**
-- Estilização com **CSS** moderno
-- Manipulação do **DOM** com JavaScript
-- Organização e reutilização de componentes visuais
-- Responsividade e adaptação para diferentes dispositivos
-- Boas práticas de organização de código
-- Utilização de SVGs e assets gráficos
+- Estruturação de páginas com **HTML**;
+- Estilização com **CSS**;
+- Organização e reutilização de componentes visuais;
+- Utilização e integração de ambientes de desenvolvimento como o VSCode e Figma (FIGMA MCP) com IA (Github Copilot);
+- Responsividade e adaptação para diferentes dispositivos;
+- Boas práticas de organização de código;
+- Utilização de SVGs e assets gráficos.
 
 ## Créditos
 
