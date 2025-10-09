@@ -4,7 +4,7 @@ const STORAGE_KEY = "prompts_storage";
 //Estado carregar os prompts salvos e exibir
 const state = {
 	prompts: [],
-	selectedID: null,
+	selectedId: null,
 }
 
 
@@ -20,6 +20,8 @@ const elements = {
 	btnSave: document.getElementById('btn-save'),
 	list: document.getElementById('prompt-list'),
 	search: document.getElementById('search-input'),
+	btnNew: document.getElementById('btn-new'),
+	btnCopy: document.getElementById('btn-copy'),
 };
 
 // Atualiza o estado do wrapper conforme o conteúdo do elemento
@@ -47,14 +49,14 @@ function attachAllEditableHandlers() {
 
 // Função para abrir a sidebar
 function openSidebar() {
-	elements.sidebar.style.display = 'flex';
-	elements.btnOpen.style.display = 'none';
+	elements.sidebar.classList.add("open");
+	elements.sidebar.classList.remove("collapsed");
 }
 
 // Função para fechar a sidebar
 function closeSidebar() {
-	elements.sidebar.style.display = 'none';
-	elements.btnOpen.style.display = 'block';
+	elements.sidebar.classList.remove("open");
+	elements.sidebar.classList.remove("collapsed");
 }
 
 function save(){
@@ -67,9 +69,14 @@ function save(){
 		return;
 	}
 
-	if(state.selectedID){
+	if(state.selectedId){
 		//Editando um prompt existente
-
+		const existingPrompt = state.prompts.find((p) => p.id === state.selectedId);
+		
+		if(existingPrompt){
+			existingPrompt.title = title || "Sem Título";
+			existingPrompt.content = content || "Sem conteúdo";
+		}
 	} else{
 		//Criando um novo prompt
 		const newPrompt = {
@@ -104,11 +111,13 @@ function load(){
 }
 
 function createPromptItem(prompt){
-	return`
+	const tmp = document.createElement("div");
+	tmp.innerHTML = prompt.content;
+	return `
 		<li class="prompt-item" data-id="${prompt.id}" data-action="select">
 			<div class="prompt-item-content">
 				<span class="prompt-item-title">${prompt.title}</span>
-				<span class="prompt-item-description">${prompt.content}</span>
+				<span class="prompt-item-description">${tmp.textContent}</span>
 			</div>
 
 			<button class="btn-icon" title="Remover" data-action="remove">
@@ -129,20 +138,26 @@ function renderList(filterText = ""){
 	elements.list.innerHTML = filteredPrompts;
 }
 
-//Eventos
-elements.btnSave.addEventListener("click", save);
-elements.search.addEventListener("input", function(event){
+function newPrompt(){
+	state.selectedId = null;
+	elements.promptTitle.textContent = "";
+	elements.promptContent.textContent = "";
+	updateAllEditableStates();
+	elements.promptTitle.focus();
+}
+
+function search(event){
 	renderList(event.target.value);
-});
-elements.list.addEventListener('click', function(event){
+}
+
+function list(event){
 	const removeBtn = event.target.closest("[data-action='remove']");
 	const item = event.target.closest("[data-id]");
-
 	if(!item)
 		return;
 
 	const id = item.getAttribute("data-id");
-
+	state.selectedId = id;
 	if(removeBtn){
 		state.prompts = state.prompts.filter((p) => p.id !== id);
 		renderList(elements.search.value);
@@ -155,11 +170,32 @@ elements.list.addEventListener('click', function(event){
 
 		if(prompt){
 			elements.promptTitle.textContent = prompt.title;
-			elements.promptContent.textContent = prompt.content;
+			elements.promptContent.innerHTML = prompt.content;
 			updateAllEditableStates();
 		}
 	}
-});
+}
+
+function copySelected(){
+	try {
+		const content = elements.promptContent;
+		if(!navigator.clipboard){
+			console.error("Clipboard API não suportado nesse ambiente");
+			return;
+		}
+		navigator.clipboard.writeText(content.innerText);
+		alert("Conteúdo copiado!");
+	} catch (error) {
+		console.log("Erro ao copiar para a área de transferência:", error);
+	}
+}
+
+//Eventos
+elements.btnSave.addEventListener("click", save);
+elements.btnNew.addEventListener("click", newPrompt);
+elements.search.addEventListener("input", search);
+elements.list.addEventListener('click', list);
+elements.btnCopy.addEventListener('click', copySelected);
 
 // Função de inicialização
 function init() {
@@ -168,13 +204,17 @@ function init() {
 	attachAllEditableHandlers();
 	updateAllEditableStates(); // Atualiza o estado inicial
 
-	// Inicialmente, mostra a sidebar e esconde o botão de abrir
-		elements.sidebar.style.display = 'flex';
-		elements.btnOpen.style.display = 'none';
+	//Estado inicial: sidebar aberta (desktop) ou fechada (mobile)
+	if (window.innerWidth > 950) {
+	  elements.sidebar.classList.add("open");
+	} else {
+	  elements.sidebar.classList.remove("open");
+	}
+	elements.sidebar.classList.remove("collapsed");
 
 	// Adiciona eventos aos botões de abrir/fechar
-		elements.btnOpen.addEventListener('click', openSidebar);
-		elements.btnCollapse.addEventListener('click', closeSidebar);
+	elements.btnOpen.addEventListener('click', openSidebar);
+	elements.btnCollapse.addEventListener('click', closeSidebar);
 }
 
 // Executa a inicialização ao carregar o script
